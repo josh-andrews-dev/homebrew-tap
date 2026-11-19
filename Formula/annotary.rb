@@ -3,22 +3,22 @@ class Annotary < Formula
   homepage "https://github.com/josh-andrews-dev/annotary"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.7.0/annotary-aarch64-apple-darwin.tar.gz"
-      sha256 "b6246712d09c3e3873e6a1fe98adae7108afa2c44496da9fe34e47bda825e846"
+      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.7.2/annotary-aarch64-apple-darwin.tar.gz"
+      sha256 "9a8f5f84092ba419129884fa81ec533783091b14cdcc2e949c4d126b6d63f9d1"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.7.0/annotary-x86_64-apple-darwin.tar.gz"
-      sha256 "8bf2beb59a9590ebd998ddd855e23e9cd99ee1546e266a5ee72ee4161afd29a8"
+      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.7.2/annotary-x86_64-apple-darwin.tar.gz"
+      sha256 "6059fb34223eca165f9c43b8c764f8b0eff6859eaa5cb7634c7edf99a157a3fe"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.7.0/annotary-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "f6f3d15b0c7b25c92ed70d9decac765fd4e688f9f4c1550acce7484c021137b9"
+      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.7.2/annotary-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "f9348a37d766a08c03c75a0c33a82f193f0635a823b13f2728163cec8589aba2"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.7.0/annotary-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "f1b0d398dbcd24a7a8c96f62417cdb467e7ffceb80fa192fa077fe123c703e17"
+      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.7.2/annotary-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "d031a3d8943de1c062f1a7f1cfd6ccf51797390cdbfa914e9e8f8f4be59e5d14"
     end
   end
   license any_of: ["MIT", "Apache-2.0"]
@@ -29,21 +29,6 @@ class Annotary < Formula
     "x86_64-apple-darwin":       {},
     "x86_64-unknown-linux-gnu":  {},
   }.freeze
-
-  def target_triple
-    cpu = Hardware::CPU.arm? ? "aarch64" : "x86_64"
-    os = OS.mac? ? "apple-darwin" : "unknown-linux-gnu"
-
-    "#{cpu}-#{os}"
-  end
-
-  def install_binary_aliases!
-    BINARY_ALIASES[target_triple.to_sym].each do |source, dests|
-      dests.each do |dest|
-        bin.install_symlink bin/source.to_s => dest
-      end
-    end
-  end
 
   def install
     if OS.mac? && Hardware::CPU.arm?
@@ -59,7 +44,13 @@ class Annotary < Formula
       bin.install "annotary"
     end
 
-    install_binary_aliases!
+    cpu = Hardware::CPU.arm? ? "aarch64" : "x86_64"
+    os = OS.mac? ? "apple-darwin" : "unknown-linux-gnu"
+    BINARY_ALIASES[:"#{cpu}-#{os}"].each do |source, dests|
+      dests.each do |dest|
+        bin.install_symlink bin/source.to_s => dest
+      end
+    end
 
     # Homebrew will automatically install these, so we don't need to do that
     doc_files = Dir["README.*", "readme.*", "LICENSE", "LICENSE.*", "CHANGELOG.*"]
