@@ -3,22 +3,22 @@ class Annotary < Formula
   homepage "https://github.com/josh-andrews-dev/annotary"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.9.1/annotary-aarch64-apple-darwin.tar.gz"
-      sha256 "ef75481dfca129ed80b025946b4d8ef7c86c3be207ac4ef01fc1d327179cf209"
+      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.9.2/annotary-aarch64-apple-darwin.tar.gz"
+      sha256 "5f250aab624feaad0f3fe55e4fd2f5e51759b276250413c7afc0b94258af4b97"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.9.1/annotary-x86_64-apple-darwin.tar.gz"
-      sha256 "6199adbf6e0423aa2b04eb7fe76fc599961ed0bcf189d4feea58b61abbd59f90"
+      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.9.2/annotary-x86_64-apple-darwin.tar.gz"
+      sha256 "2206c3105b4dc667020c6b57da29922cb79b13330abfc721f8548b1809ab187e"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.9.1/annotary-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "c3f3683d024c5a74634bf3b04d515e65914e949a227e1a54a8b315bf5047b003"
+      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.9.2/annotary-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "78b32ba0d7b6707945bb579a4883d4f40fd3954526c9a48bf4d73e7a173d6ea0"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.9.1/annotary-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "51bac435cf8067fa99684f6447ae9de2692584ae53f9bbf524d93fd60ab29f7f"
+      url "https://github.com/josh-andrews-dev/annotary/releases/download/v0.9.2/annotary-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "11d150241e91a837b31a677618a955898d5bd943daab370b83fb902849ed65e4"
     end
   end
   license any_of: ["MIT", "Apache-2.0"]
